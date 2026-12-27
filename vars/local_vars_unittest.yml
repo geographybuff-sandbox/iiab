@@ -19,7 +19,7 @@ network_enabled: False
 
 
 # Ansible's default timeout for "get_url:" downloads (10 seconds) often fails
-download_timeout: 100
+download_timeout: 700
 
 # Please read more about the 'iiab-admin' Linux user, for login to IIAB's
 # Admin Console (http://box.lan/admin) AND to help you at the command-line:
@@ -303,17 +303,17 @@ osm_vector_maps_install: False
 osm_vector_maps_enabled: False
 
 # "NEW" IIAB Maps, as of 2025-2026 -- INSTRUCTIONS: https://github.com/iiab/iiab/blob/master/roles/maps/README.md
-maps_install: False    # AND SET 'osm_vector_maps_install: False' above (BEFORE installing IIAB!)
-maps_enabled: False    # AND SET 'osm_vector_maps_enabled: False' above (BEFORE installing IIAB!)
+maps_install: True    # AND SET 'osm_vector_maps_install: False' above (BEFORE installing IIAB!)
+maps_enabled: True    # AND SET 'osm_vector_maps_enabled: False' above (BEFORE installing IIAB!)
 maps_region_downloader: True    # Download "Full Quality Regions" -- INSTRUCTIONS: https://github.com/iiab/iiab/tree/master/roles/maps#full-quality-regions
 
 # For details and valid values for these variables, see: https://github.com/iiab/iiab/blob/master/roles/maps/MAPS_CATALOG_DETAILS.md
-maps_vector_zoom: nat-z8
-maps_satellite_zoom: 7
+maps_vector_zoom: 1-ci
+maps_satellite_zoom: 4-ci
 maps_terrain_zoom: 0-none
 maps_search_engine: static
 maps_search_nominatim_db: basic
-maps_search_static_db: pop-1k-cities
+maps_search_static_db: pop-100k-cities
 
 # Might stall MongoDB on Power Failure: github.com/xsce/xsce/issues/879
 # Sugarizer 1.0.1+ strategies to solve? github.com/iiab/iiab/pull/957
